@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight Atlas — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div id="brand">
+      <div id="logo" aria-hidden="true"><span class="lens lens-a"></span><span class="lens lens-b"></span></div>
+      <div>
+        <h1>Twinlight Atlas</h1>
+        <p id="tagline">Two pictures. A handful of quiet changes. Find them all.</p>
+      </div>
+    </div>
+    <div id="stats" role="status" aria-label="Game status">
+      <div class="stat" id="remainingStat"><span class="stat-num" id="remainingNum">8</span><span class="stat-lab">differences<br>left</span></div>
+      <div class="stat"><span class="stat-num" id="scoreNum">0</span><span class="stat-lab">score</span></div>
+      <div class="stat"><span class="stat-num" id="clockNum">2:30</span><span class="stat-lab">time</span></div>
+      <div class="stat"><span class="stat-num" id="mistakeNum">0</span><span class="stat-lab">mistakes</span></div>
+    </div>
+  </header>
+
+  <nav id="levelBar" aria-label="Scenes"></nav>
+
+  <section id="stage">
+    <figure class="panel" id="panelLeft">
+      <figcaption><span class="panel-tag">Original</span><span class="panel-name" id="nameLeft"></span></figcaption>
+      <div class="canvasWrap"><canvas id="cvLeft" width="600" height="540"></canvas></div>
+    </figure>
+    <div id="divider" aria-hidden="true"><span id="vsBadge">?</span></div>
+    <figure class="panel" id="panelRight">
+      <figcaption><span class="panel-tag alt">Altered twin</span><span class="panel-name" id="nameRight"></span></figcaption>
+      <div class="canvasWrap"><canvas id="cvRight" width="600" height="540"></canvas></div>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlayCard">
+        <div id="overlayStars"></div>
+        <h2 id="overlayTitle">Scene complete</h2>
+        <p id="overlayText"></p>
+        <div id="overlayBtns">
+          <button id="overlayMain" type="button">Next scene</button>
+          <button id="overlayRetry" type="button">Replay scene</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="controls">
+    <div id="foundTray" aria-label="Found differences"></div>
+    <p id="message" role="status">Click a spot that differs between the twins — on either picture.</p>
+    <div id="buttons">
+      <button id="hintBtn" type="button">Hint <span id="hintCount"></span> <kbd>H</kbd></button>
+      <button id="pauseBtn" type="button">Pause <kbd>P</kbd></button>
+      <button id="restartBtn" type="button">Restart <kbd>R</kbd></button>
+    </div>
+    <div id="timeTrack"><div id="timeFill"></div></div>
+    <p id="keys">Mouse: click a difference &nbsp;·&nbsp; Keyboard: <kbd>←↑↓→</kbd> move reticle, <kbd>Enter</kbd> mark, <kbd>1–4</kbd> scenes, <kbd>H</kbd> hint &nbsp;·&nbsp; Wrong clicks cost 5 seconds</p>
+  </footer>
+</main>
+<script src="src/paint-kit.js"></script>
+<script src="src/scenes-harbor-alpine.js"></script>
+<script src="src/scenes-oasis-reef.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
